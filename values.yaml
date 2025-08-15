@@ -1,0 +1,78 @@
+# General settings
+replicaCount: 1
+
+image:
+  repository: joyrex2001/kubedock
+  tag: "0.18.1"
+  pullPolicy: IfNotPresent
+  # Set imagePullSecrets if needed
+  # imagePullSecrets:
+  #   - name: regcred
+
+nameOverride: ""
+fullnameOverride: ""
+
+# You can fully override container args here.
+# If empty, args are generated from the config section below.
+args: []
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
+rbac:
+  create: true
+  # Default rules match the original manifests
+  rules:
+    - apiGroups: [""]
+      resources: ["pods"]
+      verbs: ["create", "get", "list", "delete", "watch"]
+    - apiGroups: [""]
+      resources: ["pods/log"]
+      verbs: ["list", "get"]
+    - apiGroups: [""]
+      resources: ["pods/exec"]
+      verbs: ["create"]
+    - apiGroups: [""]
+      resources: ["services"]
+      verbs: ["create", "get", "list", "delete"]
+    - apiGroups: [""]
+      resources: ["configmaps"]
+      verbs: ["create", "get", "list", "delete"]
+
+podAnnotations: {}
+podLabels: {}
+
+resources:
+  limits:
+    cpu: "1000m"
+    memory: "4Gi"
+  requests:
+    cpu: "200m"
+    memory: "2Gi"
+
+nodeSelector: {}
+affinity: {}
+tolerations: []
+priorityClassName: ""
+
+containerPort: 2475
+
+service:
+  enabled: true
+  type: ClusterIP
+  port: 2475
+  annotations: {}
+  labels: {}
+
+config:
+  # Basic kubedock flags/parameters
+  timeout: "20m0s"
+  requestCpu: "1"
+  requestMemory: "2Gi"
+  disableDind: true
+  reverseProxy: true
+  reapmax: "60m"
+  # Extra args (array of strings), appended at the end
+  extraArgs: []

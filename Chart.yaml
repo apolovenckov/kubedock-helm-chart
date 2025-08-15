@@ -1,0 +1,9 @@
+apiVersion: v2
+name: kubedock
+description: Helm chart for kubedock server
+type: application
+version: 0.1.0
+appVersion: "0.18.1"
+home: https://github.com/joyrex2001/kubedock
+sources:
+  - https://github.com/joyrex2001/kubedock
