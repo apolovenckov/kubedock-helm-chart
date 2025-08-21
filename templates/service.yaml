@@ -10,7 +10,11 @@ metadata:
     {{- toYaml . | nindent 4 }}
   {{- end }}
 spec:
+  {{- if .Values.service.headless }}
+  clusterIP: None
+  {{- else }}
   type: {{ .Values.service.type }}
+  {{- end }}
   selector:
     {{- include "kubedock.selectorLabels" . | nindent 4 }}
   ports:
