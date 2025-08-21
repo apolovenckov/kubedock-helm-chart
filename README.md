@@ -33,7 +33,7 @@ Key parameters configurable via `values.yaml`:
 - rbac: `create`, `rules` (override the full rules list)
 - resources: `limits`/`requests`
 - containerPort: container port
-- service: `enabled`, `type`, `port`, `annotations`, `labels`
+- service: `enabled`, `type`, `port`, `headless`, `annotations`, `labels`
 - args: full override of container args (if empty, args are built from `config`)
 - config: `timeout`, `requestCpu`, `requestMemory`, `disableDind`, `reverseProxy`, `reapmax`, `extraArgs`
 - podAnnotations, podLabels, nodeSelector, tolerations, affinity, priorityClassName
@@ -52,6 +52,7 @@ rbac:
 service:
   enabled: true
   type: ClusterIP
+  headless: false
   port: 2475
 config:
   timeout: "20m0s"
@@ -77,6 +78,10 @@ args:
 ```
 
 Note: values in `args` are not templated by Helm. If you need dynamic namespace/SA, leave `args` empty and use `config` — the template injects `.Release.Namespace` and the ServiceAccount name.
+
+### Headless Service
+
+- Enable headless mode via `service.headless: true`. This sets `clusterIP: None` on the Service. When `headless` is true, the `type` field is ignored.
 
 ## Chart Contents
 

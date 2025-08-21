@@ -63,6 +63,8 @@ service:
   enabled: true
   type: ClusterIP
   port: 2475
+  # Set to true to create a headless Service (clusterIP: None)
+  headless: false
   annotations: {}
   labels: {}
 
